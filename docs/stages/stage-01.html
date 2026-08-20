@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阶段 01｜从模型到轨迹</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="docs\stages\stage-01.md">
+<meta name="aris:source-sha256" content="d11df58a4127a22d8bbdebeea993aec784740608c1c0d7263a5d6f6ea19af228">
+<meta name="aris:generated-at" content="2026-08-20 13:54 UTC">
+
+<!-- MathJax 3 -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<!-- highlight.js -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-light.min.css">
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc ol li { margin: 5px 0; counter-increment: toc; }
+nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+nav.toc a.back-home {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+nav.toc a.back-home:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+main { min-width: 0; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+details.qa { margin: 8px 0; }
+details.qa:hover { border-color: var(--primary-soft); box-shadow: 0 1px 4px rgba(26,74,140,0.06); }
+details summary {
+  cursor: pointer;
+  padding: 11px 14px;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  list-style: none;
+  user-select: none;
+}
+details.qa summary { color: var(--ink); }
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+  color: var(--primary);
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details[open].qa { background: #fdfcf7; }
+details > :not(summary) { padding: 10px 16px; }
+details p:first-of-type { margin-top: 8px; }
+details p:last-of-type { margin-bottom: 10px; }
+
+.study-tools {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 10px;
+  background: rgba(253,252,247,0.96);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 2px 10px rgba(26,74,140,0.08);
+  backdrop-filter: blur(8px);
+}
+.study-tools[hidden] { display: none; }
+.study-tools input[type="search"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.study-tools button, .master-btn {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: white;
+  color: var(--ink-soft);
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.study-tools button:hover, .master-btn:hover { border-color: var(--primary); color: var(--primary); }
+.study-tools .progress-text { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+.master-btn {
+  float: right;
+  margin: -2px 0 0 10px;
+  padding: 3px 8px;
+}
+.master-btn.is-mastered { background: var(--good-bg); border-color: #6ee7b7; color: var(--good); }
+details.qa.is-mastered { border-left: 4px solid var(--good); }
+details.qa.is-filtered { display: none; }
+
+/* difficulty pills: L1 green / L2 yellow / L3 red */
+.lv {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  vertical-align: 1px;
+  line-height: 1.5;
+}
+.lv-l1 { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.lv-l2 { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.lv-l3 { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* frequency badge: 🔥×N */
+.freq {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+  border: 1px solid var(--border-soft);
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  vertical-align: 1px;
+  line-height: 1.5;
+}
+.freq-hot { background: #fff1e6; color: #b8390e; border-color: #fcd9c0; }
+.seq {
+  display: inline-block;
+  min-width: 28px;
+  margin-right: 6px;
+  color: white;
+  background: var(--primary);
+  border-radius: 3px;
+  text-align: center;
+  font: 700 11px/1.7 "JetBrains Mono", monospace;
+}
+.origin {
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--ink-muted);
+  font: 600 10px/1.7 "JetBrains Mono", monospace;
+  letter-spacing: .03em;
+}
+
+mjx-container[display="true"] { margin: 12px 0 !important; }
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+  .study-tools { top: 0; margin-left: -4px; margin-right: -4px; }
+  .study-tools input[type="search"] { flex-basis: 100%; }
+}
+@media print {
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <a class="back-home" href="../index.html">Home</a>
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#span-classseq顺序-01span-s01什么是状态状态变量与状态空间">&lt;span class=&quot;seq&quot;&gt;顺序 01&lt;/span&gt; S01｜什么是状态、状态变量与状态空间？</a>
+</li>
+<li><a href="#span-classseq顺序-02span-s02状态空间模型的标准形式是什么">&lt;span class=&quot;seq&quot;&gt;顺序 02&lt;/span&gt; S02｜状态空间模型的标准形式是什么？</a>
+</li>
+<li><a href="#span-classseq顺序-03span-s03怎样从高阶微分方程建立状态方程">&lt;span class=&quot;seq&quot;&gt;顺序 03&lt;/span&gt; S03｜怎样从高阶微分方程建立状态方程？</a>
+</li>
+<li><a href="#span-classseq顺序-04span-s04为什么同一系统可以有不同的状态空间实现">&lt;span class=&quot;seq&quot;&gt;顺序 04&lt;/span&gt; S04｜为什么同一系统可以有不同的状态空间实现？</a>
+</li>
+<li><a href="#span-classseq顺序-05span-s05状态转移矩阵是什么">&lt;span class=&quot;seq&quot;&gt;顺序 05&lt;/span&gt; S05｜状态转移矩阵是什么？</a>
+</li>
+<li><a href="#span-classseq顺序-06span-s06连续-lti-状态方程的完整解是什么">&lt;span class=&quot;seq&quot;&gt;顺序 06&lt;/span&gt; S06｜连续 LTI 状态方程的完整解是什么？</a>
+</li>
+<li><a href="#span-classseq顺序-07span-s07如何计算矩阵指数-eat">&lt;span class=&quot;seq&quot;&gt;顺序 07&lt;/span&gt; S07｜如何计算矩阵指数 $e^{At}$？</a>
+</li>
+<li><a href="#span-classseq顺序-08span-s08怎样由状态空间模型得到传递函数">&lt;span class=&quot;seq&quot;&gt;顺序 08&lt;/span&gt; S08｜怎样由状态空间模型得到传递函数？</a>
+</li>
+<li><a href="#span-classseq顺序-09span-s09连续系统如何精确离散化">&lt;span class=&quot;seq&quot;&gt;顺序 09&lt;/span&gt; S09｜连续系统如何精确离散化？</a>
+</li>
+<li><a href="#span-classseq顺序-10span-s10离散状态方程的解是什么">&lt;span class=&quot;seq&quot;&gt;顺序 10&lt;/span&gt; S10｜离散状态方程的解是什么？</a>
+</li>
+</ol>
+</nav>
+
+<main>
+<div class="eyebrow">Modern Control Theory - Ordered Study</div>
+
+
+
+<div class="study-tools" hidden aria-label="学习工具">
+  <input id="qa-search" type="search" placeholder="搜索本页题目或关键词…" aria-label="搜索本页题目">
+  <button id="toggle-unmastered" type="button">只看未掌握</button>
+  <button id="collapse-all" type="button">全部折叠</button>
+  <span class="progress-text" id="progress-text"></span>
+</div>
+
+<h1 id="阶段-01从模型到轨迹">阶段 01｜从模型到轨迹</h1>
+<blockquote><p>建立状态空间直觉，能在连续与离散模型之间往返。</p></blockquote>
+<p>按下列顺序连续阅读。每题都是完整问答，不会再跳回专题卷。</p>
+<hr />
+<h2 id="span-classseq顺序-01span-s01什么是状态状态变量与状态空间"><span class="seq">顺序 01</span> S01｜什么是状态、状态变量与状态空间？</h2>
+<p>状态是能够与未来输入一起唯一确定系统未来行为的最小信息集合；状态变量是描述这组信息的一组变量；所有状态向量构成状态空间。状态选择通常不唯一，但最小实现的状态维数等于系统阶次。</p>
+<blockquote><p><strong>来源</strong>：课件第2章 pp.4–10　　<strong>层级</strong>：基础　　<strong>标签</strong>：状态空间 · 定义</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-02span-s02状态空间模型的标准形式是什么"><span class="seq">顺序 02</span> S02｜状态空间模型的标准形式是什么？</h2>
+<p>连续 LTI 系统写成 $\dot x=Ax+Bu,\ y=Cx+Du$。$A$ 描述内部动力学，$B$ 描述输入如何进入，$C$ 将状态映射到输出，$D$ 是输入到输出的直接通道。先检查矩阵维度，是面试中最快的自检方式。</p>
+<blockquote><p><strong>来源</strong>：课件第2章 pp.11–24　　<strong>层级</strong>：基础　　<strong>标签</strong>：状态空间 · 矩阵</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-03span-s03怎样从高阶微分方程建立状态方程"><span class="seq">顺序 03</span> S03｜怎样从高阶微分方程建立状态方程？</h2>
+<p>最直接的方法是取 $x_1=y,x_2=\dot y,\ldots,x_n=y^{(n-1)}$，得到相变量标准形；也可以选择具有物理意义的位移、速度、电流等状态。两种模型可由可逆坐标变换联系。</p>
+<blockquote><p><strong>来源</strong>：课件第2章 pp.25–43　　<strong>层级</strong>：基础　　<strong>标签</strong>：建模 · 微分方程</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-04span-s04为什么同一系统可以有不同的状态空间实现"><span class="seq">顺序 04</span> S04｜为什么同一系统可以有不同的状态空间实现？</h2>
+<p>状态坐标可以作任意可逆变换 $x=Tz$。新模型为 $\dot z=T^{-1}ATz+T^{-1}Bu,\ y=CTz+Du$，其输入输出行为不变。特征值、能控性、能观性等结构性质也不变。</p>
+<blockquote><p><strong>来源</strong>：课件第2章；第3章坐标变换　　<strong>层级</strong>：基础　　<strong>标签</strong>：相似变换 · 不变量</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-05span-s05状态转移矩阵是什么"><span class="seq">顺序 05</span> S05｜状态转移矩阵是什么？</h2>
+<p>对零输入系统 $\dot x=Ax$，状态转移矩阵 $\Phi(t)=e^{At}$ 满足 $x(t)=\Phi(t-t_0)x(t_0)$、$\Phi(0)=I$、半群性质 $\Phi(t+s)=\Phi(t)\Phi(s)$，并满足 $\dot\Phi=A\Phi$。</p>
+<blockquote><p><strong>来源</strong>：课件第2章 pp.68–81　　<strong>层级</strong>：基础　　<strong>标签</strong>：状态转移矩阵 · 矩阵指数</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-06span-s06连续-lti-状态方程的完整解是什么"><span class="seq">顺序 06</span> S06｜连续 LTI 状态方程的完整解是什么？</h2>
+<p>$x(t)=e^{A(t-t_0)}x(t_0)+\int_{t_0}^{t}e^{A(t-\tau)}Bu(\tau)d\tau$。第一项是零输入响应，第二项是零状态响应；输出再由 $y=Cx+Du$ 得到。</p>
+<blockquote><p><strong>来源</strong>：课件第2章 pp.68–95　　<strong>层级</strong>：基础　　<strong>标签</strong>：状态方程 · 求解</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-07span-s07如何计算矩阵指数-eat"><span class="seq">顺序 07</span> S07｜如何计算矩阵指数 $e^{At}$？</h2>
+<p>常见方法有级数定义、对角化/约当形、拉普拉斯反演、Cayley–Hamilton 降阶以及数值算法。工程代码不应直接截断泰勒级数，通常调用经过缩放与平方等稳定策略实现的 <code>expm</code>。</p>
+<blockquote><p><strong>来源</strong>：课件第2章 pp.72–89；SciPy expm　　<strong>层级</strong>：进阶　　<strong>标签</strong>：矩阵指数 · 数值</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-08span-s08怎样由状态空间模型得到传递函数"><span class="seq">顺序 08</span> S08｜怎样由状态空间模型得到传递函数？</h2>
+<p>零初始条件下 $G(s)=C(sI-A)^{-1}B+D$。系统极点通常来自 $A$ 的特征值，但若实现非最小，能控/能观性缺失会导致极零消去，因此不能简单把全部特征值都当作传递函数极点。</p>
+<blockquote><p><strong>来源</strong>：课件第2–3章　　<strong>层级</strong>：基础　　<strong>标签</strong>：传递函数 · 实现</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-09span-s09连续系统如何精确离散化"><span class="seq">顺序 09</span> S09｜连续系统如何精确离散化？</h2>
+<p>零阶保持、采样周期 $T$ 下，$A_d=e^{AT}$，$B_d=\int_0^T e^{A\tau}B\,d\tau$，$C_d=C,D_d=D$。可用增广矩阵指数同时计算 $A_d,B_d$，避免 $A^{-1}(A_d-I)B$ 在 $A$ 奇异时失效。</p>
+<blockquote><p><strong>来源</strong>：课件第2章 pp.98–122；SciPy cont2discrete　　<strong>层级</strong>：进阶　　<strong>标签</strong>：离散化 · ZOH</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-10span-s10离散状态方程的解是什么"><span class="seq">顺序 10</span> S10｜离散状态方程的解是什么？</h2>
+<p>对 $x_{k+1}=A_dx_k+B_du_k$，有 $x_k=A_d^kx_0+\sum_{i=0}^{k-1}A_d^{k-1-i}B_du_i$。它与连续系统的矩阵指数和卷积积分一一对应。</p>
+<blockquote><p><strong>来源</strong>：课件第2章 pp.98–123　　<strong>层级</strong>：基础　　<strong>标签</strong>：离散系统 · 求解</p></blockquote>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>docs\stages\stage-01.md</code> ·
+  SHA256 <code>d11df58a4127</code> ·
+  generated at 2026-08-20 13:54 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+<script>
+(function () {
+  const cards = Array.from(document.querySelectorAll('details.qa'));
+  const tools = document.querySelector('.study-tools');
+  if (!cards.length || !tools) return;
+  tools.hidden = false;
+
+  const storageKey = 'q2a-mastered-v1';
+  let mastered = new Set();
+  try { mastered = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch (_) {}
+  const pathKey = location.pathname.replace(/\/$/, '') || '/';
+  const search = document.getElementById('qa-search');
+  const toggle = document.getElementById('toggle-unmastered');
+  const progress = document.getElementById('progress-text');
+  let onlyUnmastered = false;
+
+  function idFor(card, index) {
+    const summary = card.querySelector('summary').cloneNode(true);
+    const button = summary.querySelector('.master-btn');
+    if (button) button.remove();
+    return pathKey + '::' + index + '::' + summary.textContent.trim();
+  }
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify(Array.from(mastered))); } catch (_) {}
+  }
+  function refresh() {
+    const query = search.value.trim().toLowerCase();
+    let done = 0;
+    cards.forEach((card, index) => {
+      const id = idFor(card, index);
+      const isDone = mastered.has(id);
+      if (isDone) done += 1;
+      card.classList.toggle('is-mastered', isDone);
+      const matches = !query || card.textContent.toLowerCase().includes(query);
+      card.classList.toggle('is-filtered', !matches || (onlyUnmastered && isDone));
+      const button = card.querySelector('.master-btn');
+      if (button) {
+        button.classList.toggle('is-mastered', isDone);
+        button.textContent = isDone ? '✓ 已掌握' : '标记掌握';
+        button.setAttribute('aria-pressed', String(isDone));
+      }
+    });
+    progress.textContent = '本页 ' + done + ' / ' + cards.length + ' 已掌握';
+    toggle.textContent = onlyUnmastered ? '显示全部' : '只看未掌握';
+  }
+
+  cards.forEach((card, index) => {
+    const summary = card.querySelector('summary');
+    if (!summary) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'master-btn';
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      const id = idFor(card, index);
+      mastered.has(id) ? mastered.delete(id) : mastered.add(id);
+      save();
+      refresh();
+    });
+    summary.appendChild(button);
+  });
+  search.addEventListener('input', refresh);
+  toggle.addEventListener('click', function () { onlyUnmastered = !onlyUnmastered; refresh(); });
+  document.getElementById('collapse-all').addEventListener('click', function () {
+    cards.forEach(card => { card.open = false; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

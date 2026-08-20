@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专题卷 03｜李雅普诺夫稳定性</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="docs\volumes\03_李雅普诺夫稳定性.md">
+<meta name="aris:source-sha256" content="472ba7af7c41b3237e8fbe8de0167aeae0b1996620c9c9e5af469e1d410c5b80">
+<meta name="aris:generated-at" content="2026-08-20 13:54 UTC">
+
+<!-- MathJax 3 -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<!-- highlight.js -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-light.min.css">
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc ol li { margin: 5px 0; counter-increment: toc; }
+nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+nav.toc a.back-home {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+nav.toc a.back-home:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+main { min-width: 0; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+details.qa { margin: 8px 0; }
+details.qa:hover { border-color: var(--primary-soft); box-shadow: 0 1px 4px rgba(26,74,140,0.06); }
+details summary {
+  cursor: pointer;
+  padding: 11px 14px;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  list-style: none;
+  user-select: none;
+}
+details.qa summary { color: var(--ink); }
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+  color: var(--primary);
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details[open].qa { background: #fdfcf7; }
+details > :not(summary) { padding: 10px 16px; }
+details p:first-of-type { margin-top: 8px; }
+details p:last-of-type { margin-bottom: 10px; }
+
+.study-tools {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 10px;
+  background: rgba(253,252,247,0.96);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 2px 10px rgba(26,74,140,0.08);
+  backdrop-filter: blur(8px);
+}
+.study-tools[hidden] { display: none; }
+.study-tools input[type="search"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.study-tools button, .master-btn {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: white;
+  color: var(--ink-soft);
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.study-tools button:hover, .master-btn:hover { border-color: var(--primary); color: var(--primary); }
+.study-tools .progress-text { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+.master-btn {
+  float: right;
+  margin: -2px 0 0 10px;
+  padding: 3px 8px;
+}
+.master-btn.is-mastered { background: var(--good-bg); border-color: #6ee7b7; color: var(--good); }
+details.qa.is-mastered { border-left: 4px solid var(--good); }
+details.qa.is-filtered { display: none; }
+
+/* difficulty pills: L1 green / L2 yellow / L3 red */
+.lv {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  vertical-align: 1px;
+  line-height: 1.5;
+}
+.lv-l1 { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.lv-l2 { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.lv-l3 { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* frequency badge: 🔥×N */
+.freq {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+  border: 1px solid var(--border-soft);
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  vertical-align: 1px;
+  line-height: 1.5;
+}
+.freq-hot { background: #fff1e6; color: #b8390e; border-color: #fcd9c0; }
+.seq {
+  display: inline-block;
+  min-width: 28px;
+  margin-right: 6px;
+  color: white;
+  background: var(--primary);
+  border-radius: 3px;
+  text-align: center;
+  font: 700 11px/1.7 "JetBrains Mono", monospace;
+}
+.origin {
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--ink-muted);
+  font: 600 10px/1.7 "JetBrains Mono", monospace;
+  letter-spacing: .03em;
+}
+
+mjx-container[display="true"] { margin: 12px 0 !important; }
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+  .study-tools { top: 0; margin-left: -4px; margin-right: -4px; }
+  .study-tools input[type="search"] { flex-basis: 100%; }
+}
+@media print {
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <a class="back-home" href="../index.html">Home</a>
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#l01稳定渐近稳定和指数稳定有什么区别">L01｜稳定、渐近稳定和指数稳定有什么区别？</a>
+</li>
+<li><a href="#l02lti-连续系统的渐近稳定判据是什么">L02｜LTI 连续系统的渐近稳定判据是什么？</a>
+</li>
+<li><a href="#l03离散-lti-系统的稳定判据是什么">L03｜离散 LTI 系统的稳定判据是什么？</a>
+</li>
+<li><a href="#l04什么是李雅普诺夫直接法">L04｜什么是李雅普诺夫直接法？</a>
+</li>
+<li><a href="#l05怎样判断二次型正定">L05｜怎样判断二次型正定？</a>
+</li>
+<li><a href="#l06连续-lyapunov-方程说明了什么">L06｜连续 Lyapunov 方程说明了什么？</a>
+</li>
+<li><a href="#l07离散-lyapunov-方程是什么">L07｜离散 Lyapunov 方程是什么？</a>
+</li>
+<li><a href="#l08李雅普诺夫间接法何时可能失效">L08｜李雅普诺夫间接法何时可能失效？</a>
+</li>
+<li><a href="#l09半负定的-dot-v-能否推出渐近稳定">L09｜半负定的 $\dot V$ 能否推出渐近稳定？</a>
+</li>
+<li><a href="#l10如何用-lyapunov-函数估计吸引域">L10｜如何用 Lyapunov 函数估计吸引域？</a>
+</li>
+</ol>
+</nav>
+
+<main>
+<div class="eyebrow">Modern Control Theory - Volume</div>
+
+
+
+<div class="study-tools" hidden aria-label="学习工具">
+  <input id="qa-search" type="search" placeholder="搜索本页题目或关键词…" aria-label="搜索本页题目">
+  <button id="toggle-unmastered" type="button">只看未掌握</button>
+  <button id="collapse-all" type="button">全部折叠</button>
+  <span class="progress-text" id="progress-text"></span>
+</div>
+
+<h1 id="专题卷-03李雅普诺夫稳定性">专题卷 03｜李雅普诺夫稳定性</h1>
+<blockquote><p>共 10 题。建议先按学习阶段阅读，再用本卷查漏补缺。</p></blockquote>
+<hr />
+<h2 id="l01稳定渐近稳定和指数稳定有什么区别">L01｜稳定、渐近稳定和指数稳定有什么区别？</h2>
+<p>稳定表示小初始扰动始终保持小；渐近稳定还要求状态最终回到平衡点；指数稳定进一步要求按指数上界衰减。指数稳定蕴含渐近稳定，渐近稳定蕴含稳定，反向一般不成立。</p>
+<blockquote><p><strong>来源</strong>：课件第4章 pp.19–38　　<strong>层级</strong>：基础　　<strong>标签</strong>：稳定性 · 定义</p></blockquote>
+<hr />
+<h2 id="l02lti-连续系统的渐近稳定判据是什么">L02｜LTI 连续系统的渐近稳定判据是什么？</h2>
+<p>对 $\dot x=Ax$，原点渐近稳定当且仅当 $A$ 为 Hurwitz，即所有特征值实部严格小于零。若有右半平面特征值则不稳定；虚轴特征值还需检查 Jordan 块，通常不能仅凭‘实部不大于零’下结论。</p>
+<blockquote><p><strong>来源</strong>：课件第4章 pp.39–48　　<strong>层级</strong>：基础　　<strong>标签</strong>：Hurwitz · 特征值</p></blockquote>
+<hr />
+<h2 id="l03离散-lti-系统的稳定判据是什么">L03｜离散 LTI 系统的稳定判据是什么？</h2>
+<p>对 $x_{k+1}=Ax_k$，原点渐近稳定当且仅当所有特征值位于单位圆内，即谱半径 $\rho(A)&lt;1$。单位圆上的特征值会使渐近稳定失败，非平凡 Jordan 块还会导致发散。</p>
+<blockquote><p><strong>来源</strong>：课件第4章 pp.100–110　　<strong>层级</strong>：基础　　<strong>标签</strong>：Schur稳定 · 离散系统</p></blockquote>
+<hr />
+<h2 id="l04什么是李雅普诺夫直接法">L04｜什么是李雅普诺夫直接法？</h2>
+<p>寻找标量函数 $V(x)$，把它理解为广义能量。若 $V$ 正定且沿轨迹的 $\dot V$ 负定，则平衡点渐近稳定；若 $V$ 径向无界，还可得到全局结论。该方法无需显式求解系统轨迹。</p>
+<blockquote><p><strong>来源</strong>：课件第4章 pp.72–99　　<strong>层级</strong>：基础　　<strong>标签</strong>：Lyapunov · 直接法</p></blockquote>
+<hr />
+<h2 id="l05怎样判断二次型正定">L05｜怎样判断二次型正定？</h2>
+<p>对实对称矩阵 $P$，$x^TPx&gt;0$ 对所有非零 $x$ 成立等价于：全部特征值为正、全部顺序主子式为正，或存在 Cholesky 分解。非对称矩阵只由其对称部分决定二次型。</p>
+<blockquote><p><strong>来源</strong>：课件第4章 pp.49–71　　<strong>层级</strong>：基础　　<strong>标签</strong>：二次型 · 正定</p></blockquote>
+<hr />
+<h2 id="l06连续-lyapunov-方程说明了什么">L06｜连续 Lyapunov 方程说明了什么？</h2>
+<p>若 $A$ Hurwitz，则对任意 $Q\succ0$，方程 $A^TP+PA=-Q$ 存在唯一 $P\succ0$。取 $V=x^TPx$ 得 $\dot V=-x^TQx&lt;0$；反过来，这个正定解的存在也刻画 Hurwitz 稳定。</p>
+<blockquote><p><strong>来源</strong>：课件第4章 pp.78–99　　<strong>层级</strong>：基础　　<strong>标签</strong>：Lyapunov方程 · Hurwitz</p></blockquote>
+<hr />
+<h2 id="l07离散-lyapunov-方程是什么">L07｜离散 Lyapunov 方程是什么？</h2>
+<p>若 $A$ Schur 稳定，则对任意 $Q\succ0$，$A^TPA-P=-Q$ 有唯一 $P\succ0$。此时 $V(x_{k+1})-V(x_k)=-x_k^TQx_k&lt;0$。</p>
+<blockquote><p><strong>来源</strong>：课件第4章 pp.100–110　　<strong>层级</strong>：基础　　<strong>标签</strong>：Lyapunov方程 · 离散系统</p></blockquote>
+<hr />
+<h2 id="l08李雅普诺夫间接法何时可能失效">L08｜李雅普诺夫间接法何时可能失效？</h2>
+<p>对非线性系统在平衡点线性化：若雅可比矩阵全部特征值实部为负，则局部渐近稳定；若有正实部则不稳定；若存在零实部而无正实部，线性化结论不确定，必须用高阶项、中心流形或直接法。</p>
+<blockquote><p><strong>来源</strong>：课件第4章　　<strong>层级</strong>：进阶　　<strong>标签</strong>：线性化 · 非线性</p></blockquote>
+<hr />
+<h2 id="l09半负定的-dot-v-能否推出渐近稳定">L09｜半负定的 $\dot V$ 能否推出渐近稳定？</h2>
+<p>不能直接推出，只能先得到稳定性。通常需用 LaSalle 不变性原理：寻找 $\dot V=0$ 集合中最大的正向不变集；若其中只有平衡点，才可推出渐近稳定。</p>
+<blockquote><p><strong>来源</strong>：课件第4章延伸　　<strong>层级</strong>：进阶　　<strong>标签</strong>：LaSalle · 半负定</p></blockquote>
+<hr />
+<h2 id="l10如何用-lyapunov-函数估计吸引域">L10｜如何用 Lyapunov 函数估计吸引域？</h2>
+<p>选取位于模型有效区域内的子水平集 $\Omega_c={x:V(x)\le c}$，并证明其边界上 $\dot V&lt;0$，则该集合正向不变且可作为吸引域的内估计。最大的可证 $c$ 通常通过优化或采样搜索。</p>
+<blockquote><p><strong>来源</strong>：工程补充　　<strong>层级</strong>：工程　　<strong>标签</strong>：吸引域 · 非线性</p></blockquote>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>docs\volumes\03_李雅普诺夫稳定性.md</code> ·
+  SHA256 <code>472ba7af7c41</code> ·
+  generated at 2026-08-20 13:54 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+<script>
+(function () {
+  const cards = Array.from(document.querySelectorAll('details.qa'));
+  const tools = document.querySelector('.study-tools');
+  if (!cards.length || !tools) return;
+  tools.hidden = false;
+
+  const storageKey = 'q2a-mastered-v1';
+  let mastered = new Set();
+  try { mastered = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch (_) {}
+  const pathKey = location.pathname.replace(/\/$/, '') || '/';
+  const search = document.getElementById('qa-search');
+  const toggle = document.getElementById('toggle-unmastered');
+  const progress = document.getElementById('progress-text');
+  let onlyUnmastered = false;
+
+  function idFor(card, index) {
+    const summary = card.querySelector('summary').cloneNode(true);
+    const button = summary.querySelector('.master-btn');
+    if (button) button.remove();
+    return pathKey + '::' + index + '::' + summary.textContent.trim();
+  }
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify(Array.from(mastered))); } catch (_) {}
+  }
+  function refresh() {
+    const query = search.value.trim().toLowerCase();
+    let done = 0;
+    cards.forEach((card, index) => {
+      const id = idFor(card, index);
+      const isDone = mastered.has(id);
+      if (isDone) done += 1;
+      card.classList.toggle('is-mastered', isDone);
+      const matches = !query || card.textContent.toLowerCase().includes(query);
+      card.classList.toggle('is-filtered', !matches || (onlyUnmastered && isDone));
+      const button = card.querySelector('.master-btn');
+      if (button) {
+        button.classList.toggle('is-mastered', isDone);
+        button.textContent = isDone ? '✓ 已掌握' : '标记掌握';
+        button.setAttribute('aria-pressed', String(isDone));
+      }
+    });
+    progress.textContent = '本页 ' + done + ' / ' + cards.length + ' 已掌握';
+    toggle.textContent = onlyUnmastered ? '显示全部' : '只看未掌握';
+  }
+
+  cards.forEach((card, index) => {
+    const summary = card.querySelector('summary');
+    if (!summary) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'master-btn';
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      const id = idFor(card, index);
+      mastered.has(id) ? mastered.delete(id) : mastered.add(id);
+      save();
+      refresh();
+    });
+    summary.appendChild(button);
+  });
+  search.addEventListener('input', refresh);
+  toggle.addEventListener('click', function () { onlyUnmastered = !onlyUnmastered; refresh(); });
+  document.getElementById('collapse-all').addEventListener('click', function () {
+    cards.forEach(card => { card.open = false; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阶段 06｜工程化与数值实现</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="docs\stages\stage-06.md">
+<meta name="aris:source-sha256" content="5e949eb7dbbdf078b5dd08dd16027ce99888a1a3d6bc522bc4430892a9969594">
+<meta name="aris:generated-at" content="2026-08-20 13:54 UTC">
+
+<!-- MathJax 3 -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<!-- highlight.js -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-light.min.css">
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc ol li { margin: 5px 0; counter-increment: toc; }
+nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+nav.toc a.back-home {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+nav.toc a.back-home:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+main { min-width: 0; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+details.qa { margin: 8px 0; }
+details.qa:hover { border-color: var(--primary-soft); box-shadow: 0 1px 4px rgba(26,74,140,0.06); }
+details summary {
+  cursor: pointer;
+  padding: 11px 14px;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  list-style: none;
+  user-select: none;
+}
+details.qa summary { color: var(--ink); }
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+  color: var(--primary);
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details[open].qa { background: #fdfcf7; }
+details > :not(summary) { padding: 10px 16px; }
+details p:first-of-type { margin-top: 8px; }
+details p:last-of-type { margin-bottom: 10px; }
+
+.study-tools {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 10px;
+  background: rgba(253,252,247,0.96);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 2px 10px rgba(26,74,140,0.08);
+  backdrop-filter: blur(8px);
+}
+.study-tools[hidden] { display: none; }
+.study-tools input[type="search"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.study-tools button, .master-btn {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: white;
+  color: var(--ink-soft);
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.study-tools button:hover, .master-btn:hover { border-color: var(--primary); color: var(--primary); }
+.study-tools .progress-text { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+.master-btn {
+  float: right;
+  margin: -2px 0 0 10px;
+  padding: 3px 8px;
+}
+.master-btn.is-mastered { background: var(--good-bg); border-color: #6ee7b7; color: var(--good); }
+details.qa.is-mastered { border-left: 4px solid var(--good); }
+details.qa.is-filtered { display: none; }
+
+/* difficulty pills: L1 green / L2 yellow / L3 red */
+.lv {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  vertical-align: 1px;
+  line-height: 1.5;
+}
+.lv-l1 { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.lv-l2 { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.lv-l3 { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* frequency badge: 🔥×N */
+.freq {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+  border: 1px solid var(--border-soft);
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  vertical-align: 1px;
+  line-height: 1.5;
+}
+.freq-hot { background: #fff1e6; color: #b8390e; border-color: #fcd9c0; }
+.seq {
+  display: inline-block;
+  min-width: 28px;
+  margin-right: 6px;
+  color: white;
+  background: var(--primary);
+  border-radius: 3px;
+  text-align: center;
+  font: 700 11px/1.7 "JetBrains Mono", monospace;
+}
+.origin {
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--ink-muted);
+  font: 600 10px/1.7 "JetBrains Mono", monospace;
+  letter-spacing: .03em;
+}
+
+mjx-container[display="true"] { margin: 12px 0 !important; }
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+  .study-tools { top: 0; margin-left: -4px; margin-right: -4px; }
+  .study-tools input[type="search"] { flex-basis: 100%; }
+}
+@media print {
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <a class="back-home" href="../index.html">Home</a>
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#span-classseq顺序-01span-e01zoh双线性变换和-euler-离散化怎样选择">&lt;span class=&quot;seq&quot;&gt;顺序 01&lt;/span&gt; E01｜ZOH、双线性变换和 Euler 离散化怎样选择？</a>
+</li>
+<li><a href="#span-classseq顺序-02span-e02采样周期过大会发生什么">&lt;span class=&quot;seq&quot;&gt;顺序 02&lt;/span&gt; E02｜采样周期过大会发生什么？</a>
+</li>
+<li><a href="#span-classseq顺序-03span-e03kalman-滤波与-luenberger-观测器有什么联系">&lt;span class=&quot;seq&quot;&gt;顺序 03&lt;/span&gt; E03｜Kalman 滤波与 Luenberger 观测器有什么联系？</a>
+</li>
+<li><a href="#span-classseq顺序-04span-e04离散-kalman-滤波的两步是什么">&lt;span class=&quot;seq&quot;&gt;顺序 04&lt;/span&gt; E04｜离散 Kalman 滤波的两步是什么？</a>
+</li>
+<li><a href="#span-classseq顺序-05span-e05过程噪声-q-与测量噪声-r-如何影响-kalman-增益">&lt;span class=&quot;seq&quot;&gt;顺序 05&lt;/span&gt; E05｜过程噪声 $Q$ 与测量噪声 $R$ 如何影响 Kalman 增益？</a>
+</li>
+<li><a href="#span-classseq顺序-06span-e06为什么代码中应避免显式矩阵求逆">&lt;span class=&quot;seq&quot;&gt;顺序 06&lt;/span&gt; E06｜为什么代码中应避免显式矩阵求逆？</a>
+</li>
+<li><a href="#span-classseq顺序-07span-e07如何验证自己实现的离散化函数">&lt;span class=&quot;seq&quot;&gt;顺序 07&lt;/span&gt; E07｜如何验证自己实现的离散化函数？</a>
+</li>
+<li><a href="#span-classseq顺序-08span-e08如何判断闭环仿真结果可信">&lt;span class=&quot;seq&quot;&gt;顺序 08&lt;/span&gt; E08｜如何判断闭环仿真结果可信？</a>
+</li>
+<li><a href="#span-classseq顺序-09span-e09可稳定与完全能控有什么区别">&lt;span class=&quot;seq&quot;&gt;顺序 09&lt;/span&gt; E09｜可稳定与完全能控有什么区别？</a>
+</li>
+<li><a href="#span-classseq顺序-10span-e10可检测与完全能观有什么区别">&lt;span class=&quot;seq&quot;&gt;顺序 10&lt;/span&gt; E10｜可检测与完全能观有什么区别？</a>
+</li>
+</ol>
+</nav>
+
+<main>
+<div class="eyebrow">Modern Control Theory - Ordered Study</div>
+
+
+
+<div class="study-tools" hidden aria-label="学习工具">
+  <input id="qa-search" type="search" placeholder="搜索本页题目或关键词…" aria-label="搜索本页题目">
+  <button id="toggle-unmastered" type="button">只看未掌握</button>
+  <button id="collapse-all" type="button">全部折叠</button>
+  <span class="progress-text" id="progress-text"></span>
+</div>
+
+<h1 id="阶段-06工程化与数值实现">阶段 06｜工程化与数值实现</h1>
+<blockquote><p>补上采样、估计、数值稳定和验证，让公式能真正落地。</p></blockquote>
+<p>按下列顺序连续阅读。每题都是完整问答，不会再跳回专题卷。</p>
+<hr />
+<h2 id="span-classseq顺序-01span-e01zoh双线性变换和-euler-离散化怎样选择"><span class="seq">顺序 01</span> E01｜ZOH、双线性变换和 Euler 离散化怎样选择？</h2>
+<p>ZOH 精确对应采样间输入保持不变；双线性变换把左半平面映到单位圆内但有频率扭曲；前向 Euler 简单却可能把稳定系统离散成不稳定。控制实现优先按实际保持器建模，并做采样敏感性检查。</p>
+<blockquote><p><strong>来源</strong>：SciPy cont2discrete；面经　　<strong>层级</strong>：工程　　<strong>标签</strong>：离散化 · 工程</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-02span-e02采样周期过大会发生什么"><span class="seq">顺序 02</span> E02｜采样周期过大会发生什么？</h2>
+<p>闭环可用带宽下降，相位滞后增大，连续设计映射后性能偏差，快速模态可能混叠，观测与控制更困难。经验采样频率只是起点，应结合闭环带宽、延迟和计算最坏耗时验证。</p>
+<blockquote><p><strong>来源</strong>：工程补充　　<strong>层级</strong>：工程　　<strong>标签</strong>：采样 · 数字控制</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-03span-e03kalman-滤波与-luenberger-观测器有什么联系"><span class="seq">顺序 03</span> E03｜Kalman 滤波与 Luenberger 观测器有什么联系？</h2>
+<p>两者都是基于模型和输出误差修正状态估计。Luenberger 通过配置确定性误差动态选 $L$；Kalman 滤波在白噪声统计假设下最小化估计误差协方差，其稳态增益也形成固定观测器。</p>
+<blockquote><p><strong>来源</strong>：面经高频；控制理论扩展　　<strong>层级</strong>：面试　　<strong>标签</strong>：Kalman · 观测器</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-04span-e04离散-kalman-滤波的两步是什么"><span class="seq">顺序 04</span> E04｜离散 Kalman 滤波的两步是什么？</h2>
+<p>预测：$\hat x^-_k=A\hat x_{k-1}+Bu$，$P^-_k=AP_{k-1}A^T+Q$；更新：$K=P^-C^T(CP^-C^T+R)^{-1}$，$\hat x=\hat x^-+K(y-C\hat x^-)$，并更新协方差。实现时优先解线性方程而非显式求逆。</p>
+<blockquote><p><strong>来源</strong>：多源面经；标准算法　　<strong>层级</strong>：面试　　<strong>标签</strong>：Kalman · 算法</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-05span-e05过程噪声-q-与测量噪声-r-如何影响-kalman-增益"><span class="seq">顺序 05</span> E05｜过程噪声 $Q$ 与测量噪声 $R$ 如何影响 Kalman 增益？</h2>
+<p>相对增大 $Q$ 表示更不信模型，滤波器更快追随测量；相对增大 $R$ 表示更不信传感器，估计更平滑。它们是协方差而非任意‘旋钮’，应结合残差白度与真实噪声标定。</p>
+<blockquote><p><strong>来源</strong>：面经归纳　　<strong>层级</strong>：工程　　<strong>标签</strong>：Kalman · 调参</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-06span-e06为什么代码中应避免显式矩阵求逆"><span class="seq">顺序 06</span> E06｜为什么代码中应避免显式矩阵求逆？</h2>
+<p>求解 $Ax=b$ 时，<code>solve</code>/分解法通常更快、更稳定，也避免形成逆矩阵带来的舍入误差。控制计算中 CARE、Kalman 增益和最小二乘都应优先用专用求解器。</p>
+<blockquote><p><strong>来源</strong>：机考基础；数值线性代数　　<strong>层级</strong>：机考　　<strong>标签</strong>：数值 · 线性代数</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-07span-e07如何验证自己实现的离散化函数"><span class="seq">顺序 07</span> E07｜如何验证自己实现的离散化函数？</h2>
+<p>用增广矩阵指数得到基准 $\exp([[A,B],[0,0]]T)$，与库函数比较；检查 $T\to0$ 时 $A_d\approx I+AT,B_d\approx BT$；对随机输入比较连续高精度仿真与离散递推。</p>
+<blockquote><p><strong>来源</strong>：机考设计；SciPy expm　　<strong>层级</strong>：机考　　<strong>标签</strong>：测试 · 离散化</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-08span-e08如何判断闭环仿真结果可信"><span class="seq">顺序 08</span> E08｜如何判断闭环仿真结果可信？</h2>
+<p>除轨迹外，还要核对离散/连续闭环极点、控制饱和率、能量与代价、采样/延迟、初值集合、扰动与参数摄动。为模型方程、维度、符号和基准例建立自动测试。</p>
+<blockquote><p><strong>来源</strong>：工程题　　<strong>层级</strong>：工程　　<strong>标签</strong>：验证 · 仿真</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-09span-e09可稳定与完全能控有什么区别"><span class="seq">顺序 09</span> E09｜可稳定与完全能控有什么区别？</h2>
+<p>完全能控要求所有模态都能由输入操纵；可稳定只要求所有不可控模态本身已经稳定。LQR 和稳定化控制通常只需可稳定，而任意极点配置需要更强的完全能控。</p>
+<blockquote><p><strong>来源</strong>：课件第5–6章；CARE 条件　　<strong>层级</strong>：进阶　　<strong>标签</strong>：可稳定 · 能控性</p></blockquote>
+<hr />
+<h2 id="span-classseq顺序-10span-e10可检测与完全能观有什么区别"><span class="seq">顺序 10</span> E10｜可检测与完全能观有什么区别？</h2>
+<p>完全能观要求所有模态都能从输出恢复；可检测只要求不可观模态本身稳定。构造稳定观测器和 LQR 的标准存在条件常用可检测性，而非必须完全能观。</p>
+<blockquote><p><strong>来源</strong>：课件第5–6章；CARE 条件　　<strong>层级</strong>：进阶　　<strong>标签</strong>：可检测 · 能观性</p></blockquote>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>docs\stages\stage-06.md</code> ·
+  SHA256 <code>5e949eb7dbbd</code> ·
+  generated at 2026-08-20 13:54 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+<script>
+(function () {
+  const cards = Array.from(document.querySelectorAll('details.qa'));
+  const tools = document.querySelector('.study-tools');
+  if (!cards.length || !tools) return;
+  tools.hidden = false;
+
+  const storageKey = 'q2a-mastered-v1';
+  let mastered = new Set();
+  try { mastered = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch (_) {}
+  const pathKey = location.pathname.replace(/\/$/, '') || '/';
+  const search = document.getElementById('qa-search');
+  const toggle = document.getElementById('toggle-unmastered');
+  const progress = document.getElementById('progress-text');
+  let onlyUnmastered = false;
+
+  function idFor(card, index) {
+    const summary = card.querySelector('summary').cloneNode(true);
+    const button = summary.querySelector('.master-btn');
+    if (button) button.remove();
+    return pathKey + '::' + index + '::' + summary.textContent.trim();
+  }
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify(Array.from(mastered))); } catch (_) {}
+  }
+  function refresh() {
+    const query = search.value.trim().toLowerCase();
+    let done = 0;
+    cards.forEach((card, index) => {
+      const id = idFor(card, index);
+      const isDone = mastered.has(id);
+      if (isDone) done += 1;
+      card.classList.toggle('is-mastered', isDone);
+      const matches = !query || card.textContent.toLowerCase().includes(query);
+      card.classList.toggle('is-filtered', !matches || (onlyUnmastered && isDone));
+      const button = card.querySelector('.master-btn');
+      if (button) {
+        button.classList.toggle('is-mastered', isDone);
+        button.textContent = isDone ? '✓ 已掌握' : '标记掌握';
+        button.setAttribute('aria-pressed', String(isDone));
+      }
+    });
+    progress.textContent = '本页 ' + done + ' / ' + cards.length + ' 已掌握';
+    toggle.textContent = onlyUnmastered ? '显示全部' : '只看未掌握';
+  }
+
+  cards.forEach((card, index) => {
+    const summary = card.querySelector('summary');
+    if (!summary) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'master-btn';
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      const id = idFor(card, index);
+      mastered.has(id) ? mastered.delete(id) : mastered.add(id);
+      save();
+      refresh();
+    });
+    summary.appendChild(button);
+  });
+  search.addEventListener('input', refresh);
+  toggle.addEventListener('click', function () { onlyUnmastered = !onlyUnmastered; refresh(); });
+  document.getElementById('collapse-all').addEventListener('click', function () {
+    cards.forEach(card => { card.open = false; });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
