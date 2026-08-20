@@ -32,5 +32,7 @@ assert "现代控制理论" in (root / "index.html").read_text(encoding="utf-8")
 for number in range(1, 8):
     text = (root / "stages" / f"stage-{number:02d}.html").read_text(encoding="utf-8")
     assert text.count("<h2") == 10, f"stage {number:02d} does not contain 10 questions"
+    assert "&lt;span class=&quot;seq&quot;&gt;" not in text, f"stage {number:02d} leaks badge markup into TOC"
+    assert "顺序 01" in text, f"stage {number:02d} lacks a plain-text ordered TOC label"
 
 print(f"OK: {len(pages)} HTML pages; all local links resolve; stage question counts pass.")

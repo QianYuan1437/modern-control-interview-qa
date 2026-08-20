@@ -8,7 +8,7 @@
 <meta name="generator" content="ARIS render-html (academic, v1)">
 <meta name="aris:source-path" content="docs\stages\stage-03.md">
 <meta name="aris:source-sha256" content="69e793eef52d99b3a3cf33eae6a346f309aaa33199714d02e783d7df6b480c6b">
-<meta name="aris:generated-at" content="2026-08-20 13:54 UTC">
+<meta name="aris:generated-at" content="2026-08-20 14:43 UTC">
 
 <!-- MathJax 3 -->
 <script>
@@ -453,25 +453,25 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
   <a class="back-home" href="../index.html">Home</a>
   <h3>Contents</h3>
   <ol>
-<li><a href="#span-classseq顺序-01span-l01稳定渐近稳定和指数稳定有什么区别">&lt;span class=&quot;seq&quot;&gt;顺序 01&lt;/span&gt; L01｜稳定、渐近稳定和指数稳定有什么区别？</a>
+<li><a href="#顺序-01-l01稳定渐近稳定和指数稳定有什么区别">顺序 01 L01｜稳定、渐近稳定和指数稳定有什么区别？</a>
 </li>
-<li><a href="#span-classseq顺序-02span-l02lti-连续系统的渐近稳定判据是什么">&lt;span class=&quot;seq&quot;&gt;顺序 02&lt;/span&gt; L02｜LTI 连续系统的渐近稳定判据是什么？</a>
+<li><a href="#顺序-02-l02lti-连续系统的渐近稳定判据是什么">顺序 02 L02｜LTI 连续系统的渐近稳定判据是什么？</a>
 </li>
-<li><a href="#span-classseq顺序-03span-l03离散-lti-系统的稳定判据是什么">&lt;span class=&quot;seq&quot;&gt;顺序 03&lt;/span&gt; L03｜离散 LTI 系统的稳定判据是什么？</a>
+<li><a href="#顺序-03-l03离散-lti-系统的稳定判据是什么">顺序 03 L03｜离散 LTI 系统的稳定判据是什么？</a>
 </li>
-<li><a href="#span-classseq顺序-04span-l05怎样判断二次型正定">&lt;span class=&quot;seq&quot;&gt;顺序 04&lt;/span&gt; L05｜怎样判断二次型正定？</a>
+<li><a href="#顺序-04-l05怎样判断二次型正定">顺序 04 L05｜怎样判断二次型正定？</a>
 </li>
-<li><a href="#span-classseq顺序-05span-l04什么是李雅普诺夫直接法">&lt;span class=&quot;seq&quot;&gt;顺序 05&lt;/span&gt; L04｜什么是李雅普诺夫直接法？</a>
+<li><a href="#顺序-05-l04什么是李雅普诺夫直接法">顺序 05 L04｜什么是李雅普诺夫直接法？</a>
 </li>
-<li><a href="#span-classseq顺序-06span-l06连续-lyapunov-方程说明了什么">&lt;span class=&quot;seq&quot;&gt;顺序 06&lt;/span&gt; L06｜连续 Lyapunov 方程说明了什么？</a>
+<li><a href="#顺序-06-l06连续-lyapunov-方程说明了什么">顺序 06 L06｜连续 Lyapunov 方程说明了什么？</a>
 </li>
-<li><a href="#span-classseq顺序-07span-l07离散-lyapunov-方程是什么">&lt;span class=&quot;seq&quot;&gt;顺序 07&lt;/span&gt; L07｜离散 Lyapunov 方程是什么？</a>
+<li><a href="#顺序-07-l07离散-lyapunov-方程是什么">顺序 07 L07｜离散 Lyapunov 方程是什么？</a>
 </li>
-<li><a href="#span-classseq顺序-08span-l08李雅普诺夫间接法何时可能失效">&lt;span class=&quot;seq&quot;&gt;顺序 08&lt;/span&gt; L08｜李雅普诺夫间接法何时可能失效？</a>
+<li><a href="#顺序-08-l08李雅普诺夫间接法何时可能失效">顺序 08 L08｜李雅普诺夫间接法何时可能失效？</a>
 </li>
-<li><a href="#span-classseq顺序-09span-l09半负定的-dot-v-能否推出渐近稳定">&lt;span class=&quot;seq&quot;&gt;顺序 09&lt;/span&gt; L09｜半负定的 $\dot V$ 能否推出渐近稳定？</a>
+<li><a href="#顺序-09-l09半负定的-dot-v-能否推出渐近稳定">顺序 09 L09｜半负定的 \dot V 能否推出渐近稳定？</a>
 </li>
-<li><a href="#span-classseq顺序-10span-l10如何用-lyapunov-函数估计吸引域">&lt;span class=&quot;seq&quot;&gt;顺序 10&lt;/span&gt; L10｜如何用 Lyapunov 函数估计吸引域？</a>
+<li><a href="#顺序-10-l10如何用-lyapunov-函数估计吸引域">顺序 10 L10｜如何用 Lyapunov 函数估计吸引域？</a>
 </li>
 </ol>
 </nav>
@@ -492,43 +492,43 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
 <blockquote><p>把稳定性定义、谱判据和 Lyapunov 方法连成一条线。</p></blockquote>
 <p>按下列顺序连续阅读。每题都是完整问答，不会再跳回专题卷。</p>
 <hr />
-<h2 id="span-classseq顺序-01span-l01稳定渐近稳定和指数稳定有什么区别"><span class="seq">顺序 01</span> L01｜稳定、渐近稳定和指数稳定有什么区别？</h2>
+<h2 id="顺序-01-l01稳定渐近稳定和指数稳定有什么区别"><span class="seq">顺序 01</span> L01｜稳定、渐近稳定和指数稳定有什么区别？</h2>
 <p>稳定表示小初始扰动始终保持小；渐近稳定还要求状态最终回到平衡点；指数稳定进一步要求按指数上界衰减。指数稳定蕴含渐近稳定，渐近稳定蕴含稳定，反向一般不成立。</p>
 <blockquote><p><strong>来源</strong>：课件第4章 pp.19–38　　<strong>层级</strong>：基础　　<strong>标签</strong>：稳定性 · 定义</p></blockquote>
 <hr />
-<h2 id="span-classseq顺序-02span-l02lti-连续系统的渐近稳定判据是什么"><span class="seq">顺序 02</span> L02｜LTI 连续系统的渐近稳定判据是什么？</h2>
+<h2 id="顺序-02-l02lti-连续系统的渐近稳定判据是什么"><span class="seq">顺序 02</span> L02｜LTI 连续系统的渐近稳定判据是什么？</h2>
 <p>对 $\dot x=Ax$，原点渐近稳定当且仅当 $A$ 为 Hurwitz，即所有特征值实部严格小于零。若有右半平面特征值则不稳定；虚轴特征值还需检查 Jordan 块，通常不能仅凭‘实部不大于零’下结论。</p>
 <blockquote><p><strong>来源</strong>：课件第4章 pp.39–48　　<strong>层级</strong>：基础　　<strong>标签</strong>：Hurwitz · 特征值</p></blockquote>
 <hr />
-<h2 id="span-classseq顺序-03span-l03离散-lti-系统的稳定判据是什么"><span class="seq">顺序 03</span> L03｜离散 LTI 系统的稳定判据是什么？</h2>
+<h2 id="顺序-03-l03离散-lti-系统的稳定判据是什么"><span class="seq">顺序 03</span> L03｜离散 LTI 系统的稳定判据是什么？</h2>
 <p>对 $x_{k+1}=Ax_k$，原点渐近稳定当且仅当所有特征值位于单位圆内，即谱半径 $\rho(A)&lt;1$。单位圆上的特征值会使渐近稳定失败，非平凡 Jordan 块还会导致发散。</p>
 <blockquote><p><strong>来源</strong>：课件第4章 pp.100–110　　<strong>层级</strong>：基础　　<strong>标签</strong>：Schur稳定 · 离散系统</p></blockquote>
 <hr />
-<h2 id="span-classseq顺序-04span-l05怎样判断二次型正定"><span class="seq">顺序 04</span> L05｜怎样判断二次型正定？</h2>
+<h2 id="顺序-04-l05怎样判断二次型正定"><span class="seq">顺序 04</span> L05｜怎样判断二次型正定？</h2>
 <p>对实对称矩阵 $P$，$x^TPx&gt;0$ 对所有非零 $x$ 成立等价于：全部特征值为正、全部顺序主子式为正，或存在 Cholesky 分解。非对称矩阵只由其对称部分决定二次型。</p>
 <blockquote><p><strong>来源</strong>：课件第4章 pp.49–71　　<strong>层级</strong>：基础　　<strong>标签</strong>：二次型 · 正定</p></blockquote>
 <hr />
-<h2 id="span-classseq顺序-05span-l04什么是李雅普诺夫直接法"><span class="seq">顺序 05</span> L04｜什么是李雅普诺夫直接法？</h2>
+<h2 id="顺序-05-l04什么是李雅普诺夫直接法"><span class="seq">顺序 05</span> L04｜什么是李雅普诺夫直接法？</h2>
 <p>寻找标量函数 $V(x)$，把它理解为广义能量。若 $V$ 正定且沿轨迹的 $\dot V$ 负定，则平衡点渐近稳定；若 $V$ 径向无界，还可得到全局结论。该方法无需显式求解系统轨迹。</p>
 <blockquote><p><strong>来源</strong>：课件第4章 pp.72–99　　<strong>层级</strong>：基础　　<strong>标签</strong>：Lyapunov · 直接法</p></blockquote>
 <hr />
-<h2 id="span-classseq顺序-06span-l06连续-lyapunov-方程说明了什么"><span class="seq">顺序 06</span> L06｜连续 Lyapunov 方程说明了什么？</h2>
+<h2 id="顺序-06-l06连续-lyapunov-方程说明了什么"><span class="seq">顺序 06</span> L06｜连续 Lyapunov 方程说明了什么？</h2>
 <p>若 $A$ Hurwitz，则对任意 $Q\succ0$，方程 $A^TP+PA=-Q$ 存在唯一 $P\succ0$。取 $V=x^TPx$ 得 $\dot V=-x^TQx&lt;0$；反过来，这个正定解的存在也刻画 Hurwitz 稳定。</p>
 <blockquote><p><strong>来源</strong>：课件第4章 pp.78–99　　<strong>层级</strong>：基础　　<strong>标签</strong>：Lyapunov方程 · Hurwitz</p></blockquote>
 <hr />
-<h2 id="span-classseq顺序-07span-l07离散-lyapunov-方程是什么"><span class="seq">顺序 07</span> L07｜离散 Lyapunov 方程是什么？</h2>
+<h2 id="顺序-07-l07离散-lyapunov-方程是什么"><span class="seq">顺序 07</span> L07｜离散 Lyapunov 方程是什么？</h2>
 <p>若 $A$ Schur 稳定，则对任意 $Q\succ0$，$A^TPA-P=-Q$ 有唯一 $P\succ0$。此时 $V(x_{k+1})-V(x_k)=-x_k^TQx_k&lt;0$。</p>
 <blockquote><p><strong>来源</strong>：课件第4章 pp.100–110　　<strong>层级</strong>：基础　　<strong>标签</strong>：Lyapunov方程 · 离散系统</p></blockquote>
 <hr />
-<h2 id="span-classseq顺序-08span-l08李雅普诺夫间接法何时可能失效"><span class="seq">顺序 08</span> L08｜李雅普诺夫间接法何时可能失效？</h2>
+<h2 id="顺序-08-l08李雅普诺夫间接法何时可能失效"><span class="seq">顺序 08</span> L08｜李雅普诺夫间接法何时可能失效？</h2>
 <p>对非线性系统在平衡点线性化：若雅可比矩阵全部特征值实部为负，则局部渐近稳定；若有正实部则不稳定；若存在零实部而无正实部，线性化结论不确定，必须用高阶项、中心流形或直接法。</p>
 <blockquote><p><strong>来源</strong>：课件第4章　　<strong>层级</strong>：进阶　　<strong>标签</strong>：线性化 · 非线性</p></blockquote>
 <hr />
-<h2 id="span-classseq顺序-09span-l09半负定的-dot-v-能否推出渐近稳定"><span class="seq">顺序 09</span> L09｜半负定的 $\dot V$ 能否推出渐近稳定？</h2>
+<h2 id="顺序-09-l09半负定的-dot-v-能否推出渐近稳定"><span class="seq">顺序 09</span> L09｜半负定的 $\dot V$ 能否推出渐近稳定？</h2>
 <p>不能直接推出，只能先得到稳定性。通常需用 LaSalle 不变性原理：寻找 $\dot V=0$ 集合中最大的正向不变集；若其中只有平衡点，才可推出渐近稳定。</p>
 <blockquote><p><strong>来源</strong>：课件第4章延伸　　<strong>层级</strong>：进阶　　<strong>标签</strong>：LaSalle · 半负定</p></blockquote>
 <hr />
-<h2 id="span-classseq顺序-10span-l10如何用-lyapunov-函数估计吸引域"><span class="seq">顺序 10</span> L10｜如何用 Lyapunov 函数估计吸引域？</h2>
+<h2 id="顺序-10-l10如何用-lyapunov-函数估计吸引域"><span class="seq">顺序 10</span> L10｜如何用 Lyapunov 函数估计吸引域？</h2>
 <p>选取位于模型有效区域内的子水平集 $\Omega_c={x:V(x)\le c}$，并证明其边界上 $\dot V&lt;0$，则该集合正向不变且可作为吸引域的内估计。最大的可证 $c$ 通常通过优化或采样搜索。</p>
 <blockquote><p><strong>来源</strong>：工程补充　　<strong>层级</strong>：工程　　<strong>标签</strong>：吸引域 · 非线性</p></blockquote>
 
@@ -536,7 +536,7 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
   Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
   source path <code>docs\stages\stage-03.md</code> ·
   SHA256 <code>69e793eef52d</code> ·
-  generated at 2026-08-20 13:54 UTC.
+  generated at 2026-08-20 14:43 UTC.
   This is a generated view — edit the source Markdown, then re-render.
 </footer>
 </main>

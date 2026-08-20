@@ -244,8 +244,24 @@ _CALLOUT_PREFIX_MAP = [
 ]
 
 
+def _plain_heading_text(text: str) -> str:
+    """Return readable plain text for TOC labels and heading anchors.
+
+    Headings may contain presentational inline HTML (for example the ordered
+    study badge).  The body renderer is allowed to keep that markup, but a TOC
+    must never escape and display it as literal ``<span ...>`` text.
+    """
+    text = re.sub(r"<[^>]*>", "", text)
+    text = html_lib.unescape(text)
+    text = re.sub(r"!\[([^]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"\[([^]]+)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"[`*_~]", "", text)
+    text = re.sub(r"\$+([^$]+?)\$+", r"\1", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def _slugify(text: str) -> str:
-    text = re.sub(r"[`*_~$]", "", text)
+    text = _plain_heading_text(text)
     text = re.sub(r"\s+", "-", text.strip().lower())
     text = re.sub(r"[^a-z0-9一-鿿\-]", "", text)
     return text.strip("-") or "section"
@@ -581,7 +597,7 @@ def _render_blocks(
             used_ids[base_id] = n + 1
             out.append(f'<h{level} id="{uid}">{inline}</h{level}>')
             if collect_toc and 2 <= level <= 3:
-                toc.append({"level": level, "id": uid, "text": text})
+                toc.append({"level": level, "id": uid, "text": _plain_heading_text(text)})
         elif t == "paragraph":
             out.append(f"<p>{render_inline(b['text'])}</p>")
         elif t == "hr":
